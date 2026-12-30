@@ -29,47 +29,13 @@ jobs:
     needs: certify
     if: always()
     runs-on: ubuntu-24.04
-    permissions:
-      contents: read
-      actions: read
     steps:
-      - name: Download certificates via API
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          mkdir -p certs
-          python3 - <<'EOF'
-          import io, json, os, time, urllib.error, urllib.request, zipfile
-          repo = os.environ['GITHUB_REPOSITORY']; run = os.environ['GITHUB_RUN_ID']
-          hdr = {'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
-                 'Accept': 'application/vnd.github+json'}
-          page = 1; arts = []
-          while True:
-              url = f'https://api.github.com/repos/{repo}/actions/runs/{run}/artifacts?per_page=100&page={page}'
-              data = json.load(urllib.request.urlopen(urllib.request.Request(url, headers=hdr)))
-              arts += data['artifacts']
-              if len(data['artifacts']) < 100: break
-              page += 1
-          for a in arts:
-              if not a['name'].endswith('.certificate.json'): continue
-              raw = None
-              for attempt in range(30):
-                  try:
-                      raw = urllib.request.urlopen(urllib.request.Request(a['archive_download_url'], headers=hdr)).read()
-                      break
-                  except urllib.error.HTTPError as e:
-                      print(a['name'], 'attempt', attempt, 'HTTP', e.code)
-                      time.sleep(10)
-              if raw is None: raise SystemExit('could not download ' + a['name'])
-              if raw[:2] == b'PK':
-                  with zipfile.ZipFile(io.BytesIO(raw)) as z:
-                      for n in z.namelist():
-                          open('certs/' + n.split('/')[-1], 'wb').write(z.read(n))
-              else:
-                  open('certs/' + a['name'], 'wb').write(raw)
-          print('certificates:', len(os.listdir('certs')))
-          EOF
-      - uses: actions/upload-artifact@v4
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: '*.certificate.json'
+          path: certs
+          merge-multiple: true
+      - uses: actions/upload-artifact@v7
         with:
           name: certificates
           path: certs
