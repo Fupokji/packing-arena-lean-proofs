@@ -64,7 +64,7 @@ theorem taninl_1_optimal :
       refine ⟨by simpa using h0, by simpa using (show p 0 < 1 by linarith),
         by simpa using h1, by simpa using (show p 1 < 1 by linarith), ?_⟩
       by_contra h
-      simp only [IsometryEquiv.coe_refl, id] at h
+      simp only [IsometryEquiv.refl_apply] at h
       push_neg at h
       linarith
   · rintro s ⟨P⟩
