@@ -58,12 +58,14 @@ def gen(r):
         for b in blocks:
             if name(b) in seen: needed.update(re.findall(r'\w+', b))
     chosen = [b for b in blocks if name(b) in needed]
-    tpl = ROOT/'templates'/f"{classify(r)}.lean"
+    tpl = ROOT/'templates'/f"{r['family']}-{r['n']}.lean"
+    if not tpl.exists(): tpl = ROOT/'templates'/f"{classify(r)}.lean"
     proof = tpl.read_text() if tpl.exists() else "  sorry\n"
     # template placeholders: {family} {n} {value} {piece} {container}
     f = FAM[r['family']]
-    proof = proof.format(family=r['family'], n=r['n'], value=r['value'],
-                         piece=f['piece'], container=f['container'])
+    for k, v in [('family',r['family']),('n',r['n']),('value',r['value']),
+                 ('piece',f['piece']),('container',f['container'])]:
+        proof = proof.replace('{'+k+'}', str(v))
     out = head + ns + "\n\n".join(chosen) + "\n\n" + thm + proof + "\nend SquarePacking\n"
     p = ROOT/'proofs'/f"{r['family']}-{r['n']}.lean"; p.write_text(out); return p
 
