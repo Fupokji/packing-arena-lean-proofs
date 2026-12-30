@@ -76,7 +76,7 @@ theorem linsqu_1_optimal :
       intro x y hx hx2 hy hy2 hxy
       apply P.inside 0
       refine ⟨!₂[x, y], ⟨?_, ?_, ?_, ?_, ?_⟩, rfl⟩ <;>
-        simp only [Matrix.cons_val_zero, Matrix.cons_val_one] <;> linarith [hxy]
+        simp only [Matrix.cons_val_zero, Matrix.cons_val_one] <;> first | linarith | exact hxy
     have hs0 : 0 < s := by
       have h := key (1/4) (1/4) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
       exact lt_trans h.1 h.2.1
