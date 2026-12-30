@@ -39,7 +39,7 @@ jobs:
         run: |
           mkdir -p certs
           python3 - <<'EOF'
-          import io, json, os, urllib.request, zipfile
+          import io, json, os, time, urllib.error, urllib.request, zipfile
           repo = os.environ['GITHUB_REPOSITORY']; run = os.environ['GITHUB_RUN_ID']
           hdr = {'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
                  'Accept': 'application/vnd.github+json'}
@@ -52,7 +52,15 @@ jobs:
               page += 1
           for a in arts:
               if not a['name'].endswith('.certificate.json'): continue
-              raw = urllib.request.urlopen(urllib.request.Request(a['archive_download_url'], headers=hdr)).read()
+              raw = None
+              for attempt in range(30):
+                  try:
+                      raw = urllib.request.urlopen(urllib.request.Request(a['archive_download_url'], headers=hdr)).read()
+                      break
+                  except urllib.error.HTTPError as e:
+                      print(a['name'], 'attempt', attempt, 'HTTP', e.code)
+                      time.sleep(10)
+              if raw is None: raise SystemExit('could not download ' + a['name'])
               if raw[:2] == b'PK':
                   with zipfile.ZipFile(io.BytesIO(raw)) as z:
                       for n in z.namelist():
