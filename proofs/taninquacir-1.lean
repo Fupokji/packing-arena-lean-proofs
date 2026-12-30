@@ -72,7 +72,7 @@ theorem taninquacir_1_optimal :
     · rintro i q ⟨p, ⟨h0, h1, h2⟩, rfl⟩
       refine ⟨?_, h0, h1⟩
       have : p 0 ^ 2 + p 1 ^ 2 < 1 := by nlinarith [mul_pos h0 h1]
-      simpa [Circle] using this
+      simpa only [Circle, Set.mem_setOf_eq, IsometryEquiv.coe_refl, id, Real.toNNReal_one, NNReal.coe_one, one_pow] using this
   · rintro s ⟨P⟩
     by_contra hs
     rw [not_le] at hs

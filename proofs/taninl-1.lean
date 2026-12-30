@@ -61,9 +61,10 @@ theorem taninl_1_optimal :
   · refine ⟨⟨fun _ => IsometryEquiv.refl _, ?_, ?_⟩⟩
     · intro i j h; exact absurd (Subsingleton.elim i j) h
     · rintro i q ⟨p, ⟨h0, h1, h2⟩, rfl⟩
-      show 0 < p 0 ∧ p 0 < 1 ∧ 0 < p 1 ∧ p 1 < 1 ∧ (p 0 < 1 / 2 ∨ p 1 < 1 / 2)
-      refine ⟨h0, by linarith, h1, by linarith, ?_⟩
+      refine ⟨by simpa using h0, by simpa using (show p 0 < 1 by linarith),
+        by simpa using h1, by simpa using (show p 1 < 1 by linarith), ?_⟩
       by_contra h
+      simp only [IsometryEquiv.coe_refl, id] at h
       push_neg at h
       linarith
   · rintro s ⟨P⟩
