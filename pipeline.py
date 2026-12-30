@@ -70,45 +70,11 @@ def gen(r):
 def matrix(cls, limit=256):
     rows = [r for r in ROWS if classify(r) == cls][:limit]
     for r in rows: gen(r)
-    inc = "\n".join(f"          - {{family: {r['family']}, n: {r['n']}, proof: proofs/{r['family']}-{r['n']}.lean}}"
-                    for r in rows)
-    yml = f"""name: packing arena batch
-on: workflow_dispatch
-jobs:
-  certify:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-{inc}
-    permissions:
-      contents: read
-      id-token: write
-      attestations: write
-    uses: Darkstorme697/PackingArena-Verify/.github/workflows/certify.yml@main
-    with:
-      family: ${{{{ matrix.family }}}}
-      n: ${{{{ matrix.n }}}}
-      kind: optimal
-      proof: ${{{{ matrix.proof }}}}
-  collect:
-    needs: certify
-    if: always()
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: '*.certificate.json'
-          path: certs
-          merge-multiple: true
-      - uses: actions/upload-artifact@v4
-        with:
-          name: certificates
-          path: certs
-"""
-    d = ROOT/'.github/workflows'; d.mkdir(parents=True, exist_ok=True)
-    (d/'batch.yml').write_text(yml)
-    print(f"matrix: {len(rows)} jobs, class {cls}")
+    inc = [{"family": r['family'], "n": int(r['n']),
+            "proof": f"proofs/{r['family']}-{r['n']}.lean"} for r in rows]
+    d = ROOT/'batches'; d.mkdir(exist_ok=True)
+    (d/'current.json').write_text(json.dumps(inc))
+    print(f"matrix: {len(rows)} jobs, class {cls} -> batches/current.json")
 
 def submit(zpath):
     import os
