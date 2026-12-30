@@ -61,6 +61,7 @@ theorem taninl_1_optimal :
   · refine ⟨⟨fun _ => IsometryEquiv.refl _, ?_, ?_⟩⟩
     · intro i j h; exact absurd (Subsingleton.elim i j) h
     · rintro i q ⟨p, ⟨h0, h1, h2⟩, rfl⟩
+      show 0 < p 0 ∧ p 0 < 1 ∧ 0 < p 1 ∧ p 1 < 1 ∧ (p 0 < 1 / 2 ∨ p 1 < 1 / 2)
       refine ⟨h0, by linarith, h1, by linarith, ?_⟩
       by_contra h
       push_neg at h
@@ -75,7 +76,8 @@ theorem taninl_1_optimal :
       exact ⟨!₂[x, y], ⟨hx, hy, hxy⟩, rfl⟩
     have hs0 : 0 < s := by
       have h := key (1/4) (1/4) (by norm_num) (by norm_num) (by norm_num)
-      exact lt_trans h.1 (lt_trans h.2.1 (by linarith))
+      have := lt_trans h.1 h.2.1
+      linarith
     set e := (1 - 2 * s) / 6 with he
     obtain ⟨a1, a2, a3, a4, -⟩ := key (1 - 2 * e) e (by linarith) (by linarith) (by linarith)
     obtain ⟨b1, b2, b3, b4, -⟩ := key e (1 - 2 * e) (by linarith) (by linarith) (by linarith)

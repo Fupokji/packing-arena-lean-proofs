@@ -71,9 +71,8 @@ theorem taninquacir_1_optimal :
     · intro i j h; exact absurd (Subsingleton.elim i j) h
     · rintro i q ⟨p, ⟨h0, h1, h2⟩, rfl⟩
       refine ⟨?_, h0, h1⟩
-      show p 0 ^ 2 + p 1 ^ 2 < ((Real.toNNReal 1 : ℝ≥0) : ℝ) ^ 2
-      simp only [Real.toNNReal_one, NNReal.coe_one, one_pow]
-      nlinarith [mul_pos h0 h1]
+      have : p 0 ^ 2 + p 1 ^ 2 < 1 := by nlinarith [mul_pos h0 h1]
+      simpa [Circle] using this
   · rintro s ⟨P⟩
     by_contra hs
     rw [not_le] at hs
@@ -89,14 +88,15 @@ theorem taninquacir_1_optimal :
       by_contra hle
       push_neg at hle
       rw [Real.toNNReal_of_nonpos hle] at h0
-      simp at h0
+      have h0 : (f !₂[(1:ℝ)/4, 1/4]) 0 ^ 2 + (f !₂[(1:ℝ)/4, 1/4]) 1 ^ 2 < 0 := by
+        simpa [Circle] using h0
       nlinarith [sq_pos_of_pos h1, sq_nonneg (f !₂[(1:ℝ)/4, 1/4] 1)]
     set e := (1 - s) / 6 with he
     obtain ⟨a0, a1, a2⟩ := key (1 - 2 * e) e (by linarith) (by linarith) (by linarith)
     obtain ⟨b0, b1, b2⟩ := key e (1 - 2 * e) (by linarith) (by linarith) (by linarith)
     rw [Real.toNNReal_of_nonneg hs0.le] at a0 b0
-    have a0 : (f !₂[1 - 2 * e, e]) 0 ^ 2 + (f !₂[1 - 2 * e, e]) 1 ^ 2 < s ^ 2 := a0
-    have b0 : (f !₂[e, 1 - 2 * e]) 0 ^ 2 + (f !₂[e, 1 - 2 * e]) 1 ^ 2 < s ^ 2 := b0
+    have a0 : (f !₂[1 - 2 * e, e]) 0 ^ 2 + (f !₂[1 - 2 * e, e]) 1 ^ 2 < s ^ 2 := by simpa [Circle] using a0
+    have b0 : (f !₂[e, 1 - 2 * e]) 0 ^ 2 + (f !₂[e, 1 - 2 * e]) 1 ^ 2 < s ^ 2 := by simpa [Circle] using b0
     have hd := f.dist_eq !₂[1 - 2 * e, e] !₂[e, 1 - 2 * e]
     have h2 := congrArg (· ^ 2) hd
     simp only [EuclideanSpace.dist_sq_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs] at h2

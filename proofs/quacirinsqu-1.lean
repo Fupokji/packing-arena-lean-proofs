@@ -74,7 +74,8 @@ theorem quacirinsqu_1_optimal :
   · refine ⟨⟨fun _ => IsometryEquiv.refl _, ?_, ?_⟩⟩
     · intro i j h; exact absurd (Subsingleton.elim i j) h
     · rintro i q ⟨p, ⟨h0, h1, h2⟩, rfl⟩
-      have h0 : p 0 ^ 2 + p 1 ^ 2 < 1 := h0
+      have h0 : p 0 ^ 2 + p 1 ^ 2 < 1 := by simpa [Circle] using h0
+      show 0 < p 0 ∧ p 0 < 1 ∧ 0 < p 1 ∧ p 1 < 1
       refine ⟨h1, by nlinarith [sq_nonneg (p 1)], h2, by nlinarith [sq_nonneg (p 0)]⟩
   · rintro s ⟨P⟩
     by_contra hs
@@ -85,9 +86,7 @@ theorem quacirinsqu_1_optimal :
       intro x y hxy hx hy
       apply P.inside 0
       refine ⟨!₂[x, y], ⟨?_, hx, hy⟩, rfl⟩
-      show (!₂[x, y] : EuclideanSpace ℝ (Fin 2)) 0 ^ 2 + (!₂[x, y] : EuclideanSpace ℝ (Fin 2)) 1 ^ 2 < 1
-      simp only [Matrix.cons_val_zero, Matrix.cons_val_one, NNReal.coe_one, one_pow]
-      exact hxy
+      simpa [Circle] using hxy
     have hs0 : 0 < s := by
       have h := key (1/4) (1/4) (by norm_num) (by norm_num) (by norm_num)
       exact lt_trans h.1 h.2.1

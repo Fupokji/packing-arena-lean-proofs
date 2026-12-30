@@ -65,7 +65,8 @@ theorem linsqu_1_optimal :
   · refine ⟨⟨fun _ => IsometryEquiv.refl _, ?_, ?_⟩⟩
     · intro i j h; exact absurd (Subsingleton.elim i j) h
     · rintro i q ⟨p, ⟨h0, h1, h2, h3, -⟩, rfl⟩
-      exact ⟨h0, h1, h2, h3⟩
+      show 0 < p 0 ∧ p 0 < 2 ∧ 0 < p 1 ∧ p 1 < 2
+      exact ⟨h0, by linarith, h2, by linarith⟩
   · rintro s ⟨P⟩
     by_contra hs
     rw [not_le] at hs
@@ -74,7 +75,9 @@ theorem linsqu_1_optimal :
         f !₂[x, y] ∈ Square s := by
       intro x y hx hx2 hy hy2 hxy
       apply P.inside 0
-      exact ⟨!₂[x, y], ⟨hx, hx2, hy, hy2, hxy⟩, rfl⟩
+      refine ⟨!₂[x, y], ?_, rfl⟩
+      show 0 < x ∧ x < 2 ∧ 0 < y ∧ y < 2 ∧ (x < 1 ∨ y < 1)
+      exact ⟨hx, hx2, hy, hy2, hxy⟩
     have hs0 : 0 < s := by
       have h := key (1/4) (1/4) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
       exact lt_trans h.1 h.2.1
