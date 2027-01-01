@@ -22,7 +22,8 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-public import Mathlib.Tactic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
 
 @[expose] public section
 
@@ -61,6 +62,7 @@ theorem taninl_1_optimal :
   · refine ⟨⟨fun _ => IsometryEquiv.refl _, ?_, ?_⟩⟩
     · intro i j h; exact absurd (Subsingleton.elim i j) h
     · rintro i q ⟨p, ⟨h0, h1, h2⟩, rfl⟩
+      change p ∈ LTromino (1 / 2)
       refine ⟨by simpa using h0, by simpa using (show p 0 < 1 by linarith),
         by simpa using h1, by simpa using (show p 1 < 1 by linarith), ?_⟩
       by_contra h
