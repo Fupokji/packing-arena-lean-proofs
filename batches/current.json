@@ -1,1 +1,1 @@
-[{"family": "taninl", "n": 1, "proof": "proofs/taninl-1.lean"}, {"family": "squindom", "n": 1, "proof": "proofs/squindom-1.lean"}, {"family": "semcirindom", "n": 1, "proof": "proofs/semcirindom-1.lean"}]
+[{"family": "octinsqu", "n": 1, "proof": "proofs/octinsqu-1.lean"}, {"family": "octindom", "n": 1, "proof": "proofs/octindom-1.lean"}, {"family": "hexindom", "n": 1, "proof": "proofs/hexindom-1.lean"}]
