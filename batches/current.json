@@ -1,1 +1,1 @@
-[{"family": "hexint", "n": 2, "proof": "proofs/hexint-2.lean"}, {"family": "octint", "n": 3, "proof": "proofs/octint-3.lean"}]
+[{"family": "octint", "n": 2, "proof": "proofs/octint-2.lean"}, {"family": "octint", "n": 4, "proof": "proofs/octint-4.lean"}, {"family": "octinx", "n": 3, "proof": "proofs/octinx-3.lean"}, {"family": "hexinx", "n": 3, "proof": "proofs/hexinx-3.lean"}, {"family": "octinx", "n": 2, "proof": "proofs/octinx-2.lean"}]
