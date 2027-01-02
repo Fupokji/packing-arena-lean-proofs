@@ -1,5 +1,9 @@
 name: packing arena batch
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - batches/current.json
 jobs:
   setup:
     runs-on: ubuntu-24.04
@@ -29,7 +33,10 @@ jobs:
     needs: certify
     if: always()
     runs-on: ubuntu-24.04
+    permissions:
+      contents: write
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v8
         with:
           pattern: '*.certificate.json'
@@ -39,3 +46,10 @@ jobs:
         with:
           name: certificates
           path: certs
+      - name: Commit certificates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add certs
+          git diff --cached --quiet || git commit -m "Add certificates"
+          git push
